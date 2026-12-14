@@ -108,6 +108,8 @@ swift run garmin-personal get /sleep-service/sleep/dailySleepSummariesByDate --q
 swift run garmin-personal probe --days 7
 ```
 
+The tool caches the access token in `~/.config/garmin/connect-personal-api-token.json` (mode 600) so repeated calls don't exchange the key every time. Pass `--no-token-cache` to skip it. Library users can do the same with `FileTokenStore`.
+
 `probe` calls every endpoint once and reports status, size, latency and any fields the models could not represent. It also measures the largest date range each range endpoint accepts, walks back to find how much history is available, and reports rate-limit responses and headers.
 
 ## Models
@@ -122,7 +124,35 @@ Every model property is optional. Decoding is lenient: integral doubles decode a
 
 ## Observed behavior
 
-The Personal API does not document rate limits, the maximum date range per request or how far back history goes. This section will be filled in from `garmin-personal probe` runs.
+The Personal API does not document rate limits, the maximum date range per request or how far back history goes. These notes come from `garmin-personal probe` runs against `personal.connectapi.garmin.com` in December 2026 and may change.
+
+**Authentication.** The token endpoint returns the JWT as plain text. Tokens are valid for 24 hours. A wrong key gets `401`.
+
+**Rate limits.** About 200 requests at one request per second produced no `429` and no rate-limit headers. Median latency was around 150 ms. The client still throttles to one request per second by default.
+
+**Maximum date range per request.** Longer ranges return `400` with an empty `{}` body.
+
+| Endpoint | Max days, inclusive |
+|---|---|
+| `steps`, `stress` | 28 |
+| `hydration`, `bodyBatteryReports` | 31 |
+| `sleepSummaries` | 32 |
+| `weights` | 365 |
+| `dailySummaries`, `weightRange`, `hrvDaily`, `maxMet`, `wellnessActivitySummaries`, `weightGoals` | 366 or more (largest range tested) |
+
+**History depth.** Data was available back to the account's first device sync, about two and a half years for the account tested. No server-side cut-off was found.
+
+**Activity search.** `limit` is not capped at 99: `limit=500` returned every activity in the range.
+
+**Responses that differ from the spec.**
+
+- `fitnessAge` returns a single object, not an array. The client returns `FitnessAgeDTO?`.
+- HRV, fitness age and the women's health endpoints answer `204 No Content` when there is no data. The client returns `nil`.
+- Sleep start and end timestamps are epoch milliseconds, not date-time strings.
+- Weights are in grams. Weight entries include `samplePk` and `sourceType` (for example `MANUAL`).
+- A few fields missing from the spec (`DailySleepDTO.retro`, `HydrationV2DTO.consumedInMl`, `VO2MaxDTO.sport` and `subSport`, `UserInfoDto.userPro`) are added through `Scripts/spec-overrides.json` when the models are generated.
+- Strength activities include `summarizedExerciseSets`. `maxWeight` is `0` unless weights are recorded on the watch.
+- The activity file endpoint returns a ZIP (`application/x-zip-compressed`) holding the original FIT file.
 
 ## License
 
