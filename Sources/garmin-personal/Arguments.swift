@@ -14,7 +14,7 @@ struct Arguments {
     private var options: [String: [String]] = [:]
     private var flags: Set<String> = []
 
-    static let flagNames: Set<String> = ["--china", "--verbose", "--help", "-h", "--no-history", "--no-ranges"]
+    static let flagNames: Set<String> = ["--china", "--verbose", "--help", "-h", "--no-history", "--no-ranges", "--no-token-cache"]
 
     init(_ raw: [String]) throws {
         var index = 0
@@ -91,6 +91,10 @@ struct Arguments {
             return FileAPIKeyProvider(url: URL(fileURLWithPath: expanded))
         }
         return .default
+    }
+
+    func tokenStore() -> any TokenStore {
+        flag("--no-token-cache") ? InMemoryTokenStore() : FileTokenStore()
     }
 
     func configuration(minRequestInterval: TimeInterval = 1, metricsHandler: (@Sendable (RequestMetrics) -> Void)? = nil) -> GarminPersonalAPIClient.Configuration {

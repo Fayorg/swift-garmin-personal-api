@@ -13,12 +13,13 @@ OPTIONS
   --key-file PATH   Read the API key from PATH instead of $GARMIN_PERSONAL_API_KEY or ~/.config/garmin/connect-personal-api-key
   --china           Use https://personal.connectapi.garmin.cn
   --interval S      Minimum seconds between requests (default 1)
+  --no-token-cache  Do not reuse the access token cached in ~/.config/garmin/connect-personal-api-token.json
 
 The API key and access tokens are never printed.
 """
 
 func runToken(_ arguments: Arguments) async throws {
-    let client = GarminPersonalAPIClient(apiKeyProvider: arguments.keyProvider(), configuration: arguments.configuration())
+    let client = GarminPersonalAPIClient(apiKeyProvider: arguments.keyProvider(), configuration: arguments.configuration(), tokenStore: arguments.tokenStore())
     let token = try await client.accessToken()
     let formatter = ISO8601DateFormatter()
     Console.out("Token exchange OK")
@@ -43,7 +44,7 @@ func runGet(_ arguments: Arguments) async throws {
         query.append(URLQueryItem(name: String(pair[..<equals]), value: String(pair[pair.index(after: equals)...])))
     }
     let interval = try arguments.double("--interval", default: 1)
-    let client = GarminPersonalAPIClient(apiKeyProvider: arguments.keyProvider(), configuration: arguments.configuration(minRequestInterval: interval))
+    let client = GarminPersonalAPIClient(apiKeyProvider: arguments.keyProvider(), configuration: arguments.configuration(minRequestInterval: interval), tokenStore: arguments.tokenStore())
     let endpoint = Endpoint<JSONValue>.raw(path, query: query)
     let raw = try await client.sendRaw(endpoint)
 

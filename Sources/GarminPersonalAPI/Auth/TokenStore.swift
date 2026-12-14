@@ -48,6 +48,49 @@ public actor InMemoryTokenStore: TokenStore {
     }
 }
 
+public actor FileTokenStore: TokenStore {
+    public static var defaultURL: URL {
+        URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+            .appendingPathComponent(".config", isDirectory: true)
+            .appendingPathComponent("garmin", isDirectory: true)
+            .appendingPathComponent("connect-personal-api-token.json", isDirectory: false)
+    }
+
+    public let url: URL
+
+    public init(url: URL = FileTokenStore.defaultURL) {
+        self.url = url
+    }
+
+    public func load() async -> AccessToken? {
+        guard let data = try? Data(contentsOf: url) else {
+            return nil
+        }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try? decoder.decode(AccessToken.self, from: data)
+    }
+
+    public func save(_ token: AccessToken) async {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        guard let data = try? encoder.encode(token) else {
+            return
+        }
+        let manager = FileManager.default
+        try? manager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        if !manager.fileExists(atPath: url.path) {
+            manager.createFile(atPath: url.path, contents: nil, attributes: [.posixPermissions: 0o600])
+        }
+        try? manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        try? data.write(to: url)
+    }
+
+    public func clear() async {
+        try? FileManager.default.removeItem(at: url)
+    }
+}
+
 enum JWT {
     static func expiry(of token: String) -> Date? {
         let segments = token.split(separator: ".", omittingEmptySubsequences: false)

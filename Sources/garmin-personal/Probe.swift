@@ -34,7 +34,8 @@ struct Probe {
             apiKeyProvider: arguments.keyProvider(),
             configuration: arguments.configuration(minRequestInterval: interval, metricsHandler: { metric in
                 metrics.withValue { $0.append(metric) }
-            })
+            }),
+            tokenStore: arguments.tokenStore()
         )
     }
 
