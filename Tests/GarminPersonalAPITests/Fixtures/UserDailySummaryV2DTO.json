@@ -52,6 +52,7 @@
   },
   "hydration": {
     "consumedInFractionalMl": 1000.4321,
+    "consumedInMl": 4,
     "goalInFractionalMl": 2000.4321,
     "goalInMl": 2000
   },

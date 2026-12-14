@@ -9,6 +9,7 @@
       "profileImageUrlLarge": "profileImageUrlLarge-value",
       "profileImageUrlMedium": "profileImageUrlMedium-value",
       "profileImageUrlSmall": "profileImageUrlSmall-value",
+      "userPro": true,
       "userProfilePk": 100
     }
   ],
@@ -85,6 +86,7 @@
           "profileImageUrlLarge": "profileImageUrlLarge-value",
           "profileImageUrlMedium": "profileImageUrlMedium-value",
           "profileImageUrlSmall": "profileImageUrlSmall-value",
+          "userPro": true,
           "userProfilePk": 12
         }
       ],

@@ -165,6 +165,39 @@ let allEndpointCases: [EndpointCase] = [
         #expect(try await client.steps(from: from, to: to).isEmpty)
     }
 
+    @Test func womensHealthNoContentDecodesToNil() async throws {
+        let clock = VirtualClock()
+        let transport = tokenThenData(clock: clock) { _ in StubResponse(status: 204) }
+        let client = makeClient(clock: clock, transport: transport)
+
+        #expect(try await client.menstrualCycleSummary(on: day) == nil)
+        #expect(try await client.menstrualCycleDayView(on: day) == nil)
+        #expect(try await client.fitnessAge(on: day) == nil)
+    }
+
+    @Test(arguments: [
+        #"{"chronologicalAge": 30, "fitnessAge": 27.5, "components": {"rhr": {"value": 52}}}"#,
+        #"[{"chronologicalAge": 30, "fitnessAge": 27.5, "components": {"rhr": {"value": 52}}}]"#,
+    ])
+    func fitnessAgeAcceptsObjectOrArray(_ body: String) async throws {
+        let clock = VirtualClock()
+        let transport = tokenThenData(clock: clock) { _ in .json(body) }
+        let client = makeClient(clock: clock, transport: transport)
+
+        let age = try #require(try await client.fitnessAge(on: day))
+        #expect(age.chronologicalAge == 30)
+        #expect(age.fitnessAge == 27.5)
+        #expect(age.components?["rhr"]?.value == 52)
+    }
+
+    @Test func sleepTimestampsAreEpochMilliseconds() throws {
+        let json = #"{"calendarDate": "2026-12-14", "retro": false, "sleepStartTimestampGMT": 1765666800000, "sleepEndTimestampLocal": "1765697400000"}"#
+        let sleep = try JSONDecoder().decode(DailySleepDTO.self, from: Data(json.utf8))
+        #expect(sleep.sleepStartTimestampGMT == 1_765_666_800_000)
+        #expect(sleep.sleepEndTimestampLocal == 1_765_697_400_000)
+        #expect(sleep.retro == false)
+    }
+
     @Test func rawResponseKeepsBodyStatusAndHeaders() async throws {
         let clock = VirtualClock()
         let transport = tokenThenData(clock: clock) { _ in

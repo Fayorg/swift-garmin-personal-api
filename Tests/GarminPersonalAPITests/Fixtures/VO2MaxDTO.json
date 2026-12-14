@@ -1,5 +1,7 @@
 {
   "calendarDate": "calendarDate-value",
+  "sport": "sport-value",
+  "subSport": "subSport-value",
   "vo2MaxPreciseValue": 1.5,
   "vo2MaxValue": 2.5
 }

@@ -14,6 +14,8 @@ public struct DateWeightDTO: Codable, Sendable, Hashable {
     public var metabolicAge: Double?
     public var timestampGMT: Double?
     public var weightDelta: Double?
+    public var samplePk: Int?
+    public var sourceType: String?
 
     public init(
         date: Double? = nil,
@@ -28,7 +30,9 @@ public struct DateWeightDTO: Codable, Sendable, Hashable {
         visceralFat: Int? = nil,
         metabolicAge: Double? = nil,
         timestampGMT: Double? = nil,
-        weightDelta: Double? = nil
+        weightDelta: Double? = nil,
+        samplePk: Int? = nil,
+        sourceType: String? = nil
     ) {
         self.date = date
         self.calendarDate = calendarDate
@@ -43,6 +47,8 @@ public struct DateWeightDTO: Codable, Sendable, Hashable {
         self.metabolicAge = metabolicAge
         self.timestampGMT = timestampGMT
         self.weightDelta = weightDelta
+        self.samplePk = samplePk
+        self.sourceType = sourceType
     }
 
     enum CodingKeys: String, CodingKey {
@@ -59,6 +65,8 @@ public struct DateWeightDTO: Codable, Sendable, Hashable {
         case metabolicAge
         case timestampGMT
         case weightDelta
+        case samplePk
+        case sourceType
     }
 
     public init(from decoder: any Decoder) throws {
@@ -76,5 +84,7 @@ public struct DateWeightDTO: Codable, Sendable, Hashable {
         self.metabolicAge = container.lenient(Double.self, forKey: .metabolicAge)
         self.timestampGMT = container.lenient(Double.self, forKey: .timestampGMT)
         self.weightDelta = container.lenient(Double.self, forKey: .weightDelta)
+        self.samplePk = container.lenient(Int.self, forKey: .samplePk)
+        self.sourceType = container.lenient(String.self, forKey: .sourceType)
     }
 }

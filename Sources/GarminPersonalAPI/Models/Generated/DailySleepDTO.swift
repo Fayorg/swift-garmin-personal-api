@@ -8,10 +8,10 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
     public var napTimeSeconds: Int?
     public var sleepWindowConfirmed: Bool?
     public var sleepWindowConfirmationType: String?
-    public var sleepStartTimestampGMT: String?
-    public var sleepEndTimestampGMT: String?
-    public var sleepStartTimestampLocal: String?
-    public var sleepEndTimestampLocal: String?
+    public var sleepStartTimestampGMT: Int?
+    public var sleepEndTimestampGMT: Int?
+    public var sleepStartTimestampLocal: Int?
+    public var sleepEndTimestampLocal: Int?
     public var autoSleepStartTimestampGMT: String?
     public var autoSleepEndTimestampGMT: String?
     public var sleepQualityTypePK: String?
@@ -48,6 +48,7 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
     public var dailyNapDTOS: [DailyNapDTO]?
     public var breathingDisruptionSeverity: String?
     public var sleepAlignment: SleepAlignmentDto?
+    public var retro: Bool?
 
     public init(
         id: Int? = nil,
@@ -57,10 +58,10 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         napTimeSeconds: Int? = nil,
         sleepWindowConfirmed: Bool? = nil,
         sleepWindowConfirmationType: String? = nil,
-        sleepStartTimestampGMT: String? = nil,
-        sleepEndTimestampGMT: String? = nil,
-        sleepStartTimestampLocal: String? = nil,
-        sleepEndTimestampLocal: String? = nil,
+        sleepStartTimestampGMT: Int? = nil,
+        sleepEndTimestampGMT: Int? = nil,
+        sleepStartTimestampLocal: Int? = nil,
+        sleepEndTimestampLocal: Int? = nil,
         autoSleepStartTimestampGMT: String? = nil,
         autoSleepEndTimestampGMT: String? = nil,
         sleepQualityTypePK: String? = nil,
@@ -96,7 +97,8 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         nextSleepNeed: SleepNeedDTO? = nil,
         dailyNapDTOS: [DailyNapDTO]? = nil,
         breathingDisruptionSeverity: String? = nil,
-        sleepAlignment: SleepAlignmentDto? = nil
+        sleepAlignment: SleepAlignmentDto? = nil,
+        retro: Bool? = nil
     ) {
         self.id = id
         self.userProfilePK = userProfilePK
@@ -145,6 +147,7 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         self.dailyNapDTOS = dailyNapDTOS
         self.breathingDisruptionSeverity = breathingDisruptionSeverity
         self.sleepAlignment = sleepAlignment
+        self.retro = retro
     }
 
     enum CodingKeys: String, CodingKey {
@@ -195,6 +198,7 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         case dailyNapDTOS
         case breathingDisruptionSeverity
         case sleepAlignment
+        case retro
     }
 
     public init(from decoder: any Decoder) throws {
@@ -206,10 +210,10 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         self.napTimeSeconds = container.lenient(Int.self, forKey: .napTimeSeconds)
         self.sleepWindowConfirmed = container.lenient(Bool.self, forKey: .sleepWindowConfirmed)
         self.sleepWindowConfirmationType = container.lenient(String.self, forKey: .sleepWindowConfirmationType)
-        self.sleepStartTimestampGMT = container.lenient(String.self, forKey: .sleepStartTimestampGMT)
-        self.sleepEndTimestampGMT = container.lenient(String.self, forKey: .sleepEndTimestampGMT)
-        self.sleepStartTimestampLocal = container.lenient(String.self, forKey: .sleepStartTimestampLocal)
-        self.sleepEndTimestampLocal = container.lenient(String.self, forKey: .sleepEndTimestampLocal)
+        self.sleepStartTimestampGMT = container.lenient(Int.self, forKey: .sleepStartTimestampGMT)
+        self.sleepEndTimestampGMT = container.lenient(Int.self, forKey: .sleepEndTimestampGMT)
+        self.sleepStartTimestampLocal = container.lenient(Int.self, forKey: .sleepStartTimestampLocal)
+        self.sleepEndTimestampLocal = container.lenient(Int.self, forKey: .sleepEndTimestampLocal)
         self.autoSleepStartTimestampGMT = container.lenient(String.self, forKey: .autoSleepStartTimestampGMT)
         self.autoSleepEndTimestampGMT = container.lenient(String.self, forKey: .autoSleepEndTimestampGMT)
         self.sleepQualityTypePK = container.lenient(String.self, forKey: .sleepQualityTypePK)
@@ -246,5 +250,6 @@ public struct DailySleepDTO: Codable, Sendable, Hashable {
         self.dailyNapDTOS = container.lenientArray(DailyNapDTO.self, forKey: .dailyNapDTOS)
         self.breathingDisruptionSeverity = container.lenient(String.self, forKey: .breathingDisruptionSeverity)
         self.sleepAlignment = container.lenient(SleepAlignmentDto.self, forKey: .sleepAlignment)
+        self.retro = container.lenient(Bool.self, forKey: .retro)
     }
 }

@@ -88,7 +88,7 @@ extension GarminPersonalAPIClient {
         try await send(.heartRateZones(generateDefaults: generateDefaults))
     }
 
-    public func fitnessAge(on date: CalendarDate, fullHistoryScan: Bool? = nil) async throws -> [FitnessAgeDTO] {
+    public func fitnessAge(on date: CalendarDate, fullHistoryScan: Bool? = nil) async throws -> FitnessAgeDTO? {
         try await send(.fitnessAge(on: date, fullHistoryScan: fullHistoryScan))
     }
 
@@ -124,7 +124,7 @@ extension GarminPersonalAPIClient {
         ))
     }
 
-    public func menstrualCycleSummary(on date: CalendarDate) async throws -> MenstrualCycleSummaryDTO {
+    public func menstrualCycleSummary(on date: CalendarDate) async throws -> MenstrualCycleSummaryDTO? {
         try await send(.menstrualCycleSummary(on: date))
     }
 
@@ -134,7 +134,7 @@ extension GarminPersonalAPIClient {
         reducedResponse: Bool? = nil,
         skipBabyMovement: Bool? = nil,
         includeAnalysis: Bool? = nil
-    ) async throws -> DetailedMenstrualCycleDayDTO {
+    ) async throws -> DetailedMenstrualCycleDayDTO? {
         try await send(.menstrualCycleDayView(
             on: date,
             todayDate: todayDate,

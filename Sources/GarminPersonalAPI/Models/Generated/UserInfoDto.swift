@@ -7,6 +7,7 @@ public struct UserInfoDto: Codable, Sendable, Hashable {
     public var profileImageUrlLarge: String?
     public var profileImageUrlMedium: String?
     public var profileImageUrlSmall: String?
+    public var userPro: Bool?
 
     public init(
         userProfilePk: Int? = nil,
@@ -14,7 +15,8 @@ public struct UserInfoDto: Codable, Sendable, Hashable {
         fullname: String? = nil,
         profileImageUrlLarge: String? = nil,
         profileImageUrlMedium: String? = nil,
-        profileImageUrlSmall: String? = nil
+        profileImageUrlSmall: String? = nil,
+        userPro: Bool? = nil
     ) {
         self.userProfilePk = userProfilePk
         self.displayname = displayname
@@ -22,6 +24,7 @@ public struct UserInfoDto: Codable, Sendable, Hashable {
         self.profileImageUrlLarge = profileImageUrlLarge
         self.profileImageUrlMedium = profileImageUrlMedium
         self.profileImageUrlSmall = profileImageUrlSmall
+        self.userPro = userPro
     }
 
     enum CodingKeys: String, CodingKey {
@@ -31,6 +34,7 @@ public struct UserInfoDto: Codable, Sendable, Hashable {
         case profileImageUrlLarge
         case profileImageUrlMedium
         case profileImageUrlSmall
+        case userPro
     }
 
     public init(from decoder: any Decoder) throws {
@@ -41,5 +45,6 @@ public struct UserInfoDto: Codable, Sendable, Hashable {
         self.profileImageUrlLarge = container.lenient(String.self, forKey: .profileImageUrlLarge)
         self.profileImageUrlMedium = container.lenient(String.self, forKey: .profileImageUrlMedium)
         self.profileImageUrlSmall = container.lenient(String.self, forKey: .profileImageUrlSmall)
+        self.userPro = container.lenient(Bool.self, forKey: .userPro)
     }
 }

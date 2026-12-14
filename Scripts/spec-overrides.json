@@ -1,0 +1,35 @@
+{
+  "schemas": {
+    "DailySleepDTO": {
+      "properties": {
+        "retro": {"type": "boolean"},
+        "sleepStartTimestampGMT": {"type": "integer", "format": "int64"},
+        "sleepEndTimestampGMT": {"type": "integer", "format": "int64"},
+        "sleepStartTimestampLocal": {"type": "integer", "format": "int64"},
+        "sleepEndTimestampLocal": {"type": "integer", "format": "int64"}
+      }
+    },
+    "DateWeightDTO": {
+      "properties": {
+        "samplePk": {"type": "integer", "format": "int64"},
+        "sourceType": {"type": "string", "example": "MANUAL"}
+      }
+    },
+    "HydrationV2DTO": {
+      "properties": {
+        "consumedInMl": {"type": "integer", "format": "int32"}
+      }
+    },
+    "VO2MaxDTO": {
+      "properties": {
+        "sport": {"type": "string"},
+        "subSport": {"type": "string"}
+      }
+    },
+    "UserInfoDto": {
+      "properties": {
+        "userPro": {"type": "boolean"}
+      }
+    }
+  }
+}

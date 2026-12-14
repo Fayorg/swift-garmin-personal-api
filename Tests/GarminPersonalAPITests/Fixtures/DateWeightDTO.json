@@ -8,6 +8,8 @@
   "metabolicAge": 10.5,
   "muscleMass": 7,
   "physiqueRating": 8,
+  "samplePk": 13,
+  "sourceType": "MANUAL",
   "timestampGMT": 11.5,
   "visceralFat": 9,
   "weight": 2.5,

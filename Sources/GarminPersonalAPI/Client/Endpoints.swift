@@ -46,11 +46,23 @@ extension Endpoint where Response == [HeartRateZonesDTO] {
     }
 }
 
-extension Endpoint where Response == [FitnessAgeDTO] {
+extension Endpoint where Response == FitnessAgeDTO? {
     public static func fitnessAge(on date: CalendarDate, fullHistoryScan: Bool? = nil) -> Self {
         var query = QueryBuilder()
         query.add("fullHistoryScan", fullHistoryScan)
-        return Self(path: "/fitnessage-service/fitnessage/v2/\(date)", query: query.items)
+        return Self(path: "/fitnessage-service/fitnessage/v2/\(date)", query: query.items) { raw in
+            guard !raw.isEmpty else {
+                return nil
+            }
+            if let single = try? JSONDecoder().decode(FitnessAgeDTO.self, from: raw.data) {
+                return single
+            }
+            do {
+                return try JSONDecoder().decode([FitnessAgeDTO].self, from: raw.data).first
+            } catch {
+                throw GarminAPIError.decoding(underlying: error, body: GarminPersonalAPIClient.truncatedBody(raw.data))
+            }
+        }
     }
 }
 
@@ -97,13 +109,13 @@ extension Endpoint where Response == DailyNutritionSummaryDTO {
     }
 }
 
-extension Endpoint where Response == MenstrualCycleSummaryDTO {
+extension Endpoint where Response == MenstrualCycleSummaryDTO? {
     public static func menstrualCycleSummary(on date: CalendarDate) -> Self {
         Self(path: "/periodichealth-service/menstrualcycle/summary/\(date)")
     }
 }
 
-extension Endpoint where Response == DetailedMenstrualCycleDayDTO {
+extension Endpoint where Response == DetailedMenstrualCycleDayDTO? {
     public static func menstrualCycleDayView(
         on date: CalendarDate,
         todayDate: CalendarDate? = nil,

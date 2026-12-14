@@ -8,6 +8,7 @@ DEFAULT_SPEC = os.path.join(ROOT, "openapi", "garmin-personal-api.json")
 MODELS_DIR = os.path.join(ROOT, "Sources", "GarminPersonalAPI", "Models", "Generated")
 FIXTURES_DIR = os.path.join(ROOT, "Tests", "GarminPersonalAPITests", "Fixtures")
 CATALOG_PATH = os.path.join(ROOT, "Tests", "GarminPersonalAPITests", "Generated", "FixtureCatalog.swift")
+OVERRIDES_PATH = os.path.join(ROOT, "Scripts", "spec-overrides.json")
 
 RENAMES = {"UUID": "GarminUUIDValue"}
 SCALAR_FALLBACK = {"LocalTime", "ConnectDate", "ConnectTimestamp"}
@@ -262,11 +263,28 @@ def reset_dir(path, pattern):
     os.makedirs(path, exist_ok=True)
 
 
+def apply_overrides(schemas, path):
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as handle:
+        overrides = json.load(handle)
+    count = 0
+    for name, override in overrides.get("schemas", {}).items():
+        if name not in schemas:
+            raise SystemExit("override for unknown schema: " + name)
+        properties = schemas[name].setdefault("properties", {})
+        for key, prop in override.get("properties", {}).items():
+            properties[key] = prop
+            count += 1
+    return count
+
+
 def main():
     spec_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SPEC
     with open(spec_path, encoding="utf-8") as handle:
         spec = json.load(handle)
     schemas = spec["components"]["schemas"]
+    overridden = apply_overrides(schemas, OVERRIDES_PATH)
 
     reset_dir(MODELS_DIR, ".swift")
     reset_dir(FIXTURES_DIR, ".json")
@@ -286,7 +304,7 @@ def main():
     with open(CATALOG_PATH, "w", encoding="utf-8") as handle:
         handle.write(render_catalog(names))
 
-    print("models: %d, fixtures: %d" % (len(names), len(names)))
+    print("models: %d, fixtures: %d, overridden properties: %d" % (len(names), len(names), overridden))
 
 
 if __name__ == "__main__":

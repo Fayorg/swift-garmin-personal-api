@@ -105,9 +105,9 @@ private func probe(_ json: String) throws -> Probe {
     }
 
     @Test func epochMillisecondTimestampsDecodeIntoStringFields() throws {
-        let json = #"{"sleepStartTimestampGMT": 1767853800000}"#
-        let sleep = try JSONDecoder().decode(DailySleepDTO.self, from: Data(json.utf8))
-        #expect(sleep.sleepStartTimestampGMT == "1767853800000")
+        let json = #"{"startTimestampGMT": 1767853800000}"#
+        let report = try JSONDecoder().decode(BodyBatteryDailyReportDTO.self, from: Data(json.utf8))
+        #expect(report.startTimestampGMT == "1767853800000")
     }
 
     @Test func localTimeAcceptsStringForm() throws {

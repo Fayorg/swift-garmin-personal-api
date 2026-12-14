@@ -161,6 +161,7 @@
       "profileImageUrlLarge": "profileImageUrlLarge-value",
       "profileImageUrlMedium": "profileImageUrlMedium-value",
       "profileImageUrlSmall": "profileImageUrlSmall-value",
+      "userPro": true,
       "userProfilePk": 9
     },
     "videoUrl": "videoUrl-value"
