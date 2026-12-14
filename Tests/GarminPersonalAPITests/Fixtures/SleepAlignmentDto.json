@@ -1,0 +1,12 @@
+{
+  "calendarDate": "2026-01-15",
+  "deviceId": 2,
+  "isPreferredActivityTracker": true,
+  "lastSleepMidpointMins": 7,
+  "optimalSleepWindowEndMins": 5,
+  "optimalSleepWindowMidpointMins": 6,
+  "optimalSleepWindowStartMins": 4,
+  "sleepNeedBaselineMins": 3,
+  "status": "status-value",
+  "userId": 1
+}

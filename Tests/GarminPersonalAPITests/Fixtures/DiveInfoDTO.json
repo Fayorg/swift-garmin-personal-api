@@ -1,0 +1,59 @@
+{
+  "buddy": "buddy-value",
+  "current": "Mild",
+  "diveGases": [
+    {
+      "gasIndex": 0,
+      "gasMode": 0,
+      "heliumContent": 0,
+      "oxygenContent": 21,
+      "sacRate": 15,
+      "status": 1,
+      "tankEndingPressure": 50,
+      "tankEndingPressureUnit": {
+        "unitKey": "bar"
+      },
+      "tankSize": 12,
+      "tankSizeUnit": {
+        "unitKey": "liter"
+      },
+      "tankStartingPressure": 200,
+      "tankStartingPressureUnit": {
+        "unitKey": "bar"
+      },
+      "tankType": "Steel",
+      "volume": 12,
+      "volumeUnit": {
+        "unitKey": "liter"
+      }
+    }
+  ],
+  "diveSettings": {
+    "ccrHighSetpoint": 1.3,
+    "ccrHighSetpointDepth": 20,
+    "ccrHighSetpointSwitchMode": 1,
+    "ccrLowSetpoint": 0.7,
+    "ccrLowSetpointDepth": 6,
+    "ccrLowSetpointSwitchMode": 1,
+    "gfHigh": 70,
+    "gfLow": 30,
+    "model": 0,
+    "name": "Default",
+    "waterDensity": 1025,
+    "waterType": 1
+  },
+  "entryType": "Shore",
+  "equipments": "Mask, fins, and buoyancy compensator",
+  "exposureSuit": "Wetsuit",
+  "suitThickness": 5,
+  "surfaceCondition": "Calm",
+  "totalSurfaceTime": 300,
+  "visibility": 15,
+  "visibilityUnit": {
+    "unitKey": "meter"
+  },
+  "weight": 6,
+  "weightUnit": {
+    "unitKey": "kilogram"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "burnedActive": 500,
+  "burnedResting": 1000,
+  "burnedTotal": 1500,
+  "consumedGoal": 2000,
+  "consumedRemaining": 1300,
+  "consumedValue": 1200
+}

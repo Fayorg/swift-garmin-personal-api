@@ -1,0 +1,19 @@
+{
+  "cycleLengthDeviationDays": 1,
+  "cycleStartDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "cycleType": "cycleType-value",
+  "cycleVariability": 2,
+  "cycleVariabilityClassifier": "cycleVariabilityClassifier-value",
+  "follicularLengthDeviationDays": 3,
+  "hasAmenorrhea": true,
+  "isAtypical": true,
+  "lutealLengthDeviationDays": 4,
+  "medianCycleLength": 5,
+  "medianCycleLengthClassifier": "medianCycleLengthClassifier-value",
+  "periodLengthDeviationDays": 6,
+  "prolongedPeriods": 7,
+  "prolongedPeriodsClassifier": "prolongedPeriodsClassifier-value"
+}

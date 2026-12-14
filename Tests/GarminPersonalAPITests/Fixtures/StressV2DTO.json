@@ -1,0 +1,18 @@
+{
+  "activityDurationInMillis": 3600000,
+  "activityProportion": 0.06,
+  "avgLevel": 50,
+  "highStressDurationInMillis": 1800000,
+  "highStressProportion": 0.03,
+  "lowStressDurationInMillis": 12600000,
+  "lowStressProportion": 0.22,
+  "maxLevel": 100,
+  "mediumStressDurationInMillis": 10800000,
+  "mediumStressProportion": 0.19,
+  "qualifier": "calm",
+  "restDurationInMillis": 27000000,
+  "restProportion": 0.47,
+  "totalDurationInMillis": 57600000,
+  "uncategorizedDurationInMillis": 1800000,
+  "uncategorizedProportion": 0.03
+}

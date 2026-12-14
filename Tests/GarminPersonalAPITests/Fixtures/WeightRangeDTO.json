@@ -1,0 +1,85 @@
+{
+  "dailyWeightSummaries": [
+    {
+      "allWeightMetrics": [
+        {
+          "bmi": 18.5,
+          "bodyFat": 19.5,
+          "bodyWater": 20.5,
+          "boneMass": 21,
+          "calendarDate": "calendarDate-value",
+          "date": 16.5,
+          "metabolicAge": 25.5,
+          "muscleMass": 22,
+          "physiqueRating": 23,
+          "timestampGMT": 26.5,
+          "visceralFat": 24,
+          "weight": 17.5,
+          "weightDelta": 27.5
+        }
+      ],
+      "latestWeight": {
+        "bmi": 6.5,
+        "bodyFat": 7.5,
+        "bodyWater": 8.5,
+        "boneMass": 9,
+        "calendarDate": "calendarDate-value",
+        "date": 4.5,
+        "metabolicAge": 13.5,
+        "muscleMass": 10,
+        "physiqueRating": 11,
+        "timestampGMT": 14.5,
+        "visceralFat": 12,
+        "weight": 5.5,
+        "weightDelta": 15.5
+      },
+      "maxWeight": 3.5,
+      "minWeight": 2.5,
+      "numOfWeightEntries": 1,
+      "summaryDate": "summaryDate-value"
+    }
+  ],
+  "nextDateWeight": {
+    "bmi": 53.5,
+    "bodyFat": 54.5,
+    "bodyWater": 55.5,
+    "boneMass": 56,
+    "calendarDate": "calendarDate-value",
+    "date": 51.5,
+    "metabolicAge": 60.5,
+    "muscleMass": 57,
+    "physiqueRating": 58,
+    "timestampGMT": 61.5,
+    "visceralFat": 59,
+    "weight": 52.5,
+    "weightDelta": 62.5
+  },
+  "previousDateWeight": {
+    "bmi": 41.5,
+    "bodyFat": 42.5,
+    "bodyWater": 43.5,
+    "boneMass": 44,
+    "calendarDate": "calendarDate-value",
+    "date": 39.5,
+    "metabolicAge": 48.5,
+    "muscleMass": 45,
+    "physiqueRating": 46,
+    "timestampGMT": 49.5,
+    "visceralFat": 47,
+    "weight": 40.5,
+    "weightDelta": 50.5
+  },
+  "totalAverage": {
+    "bmi": 31.5,
+    "bodyFat": 32.5,
+    "bodyWater": 33.5,
+    "boneMass": 34,
+    "from": 28.5,
+    "metabolicAge": 38.5,
+    "muscleMass": 35,
+    "physiqueRating": 36,
+    "until": 29.5,
+    "visceralFat": 37,
+    "weight": 30.5
+  }
+}

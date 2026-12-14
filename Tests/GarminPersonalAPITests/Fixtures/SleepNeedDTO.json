@@ -1,0 +1,17 @@
+{
+  "actual": 4,
+  "baseline": 3,
+  "calendarDate": "2026-01-15",
+  "deviceId": 2,
+  "displayedForTheDay": true,
+  "feedback": "feedback-value",
+  "hrvAdjustment": "hrvAdjustment-value",
+  "napAdjustment": "napAdjustment-value",
+  "preferredActivityTracker": true,
+  "recommendedBedtimeEndMins": 6,
+  "recommendedBedtimeStartMins": 5,
+  "sleepHistoryAdjustment": "sleepHistoryAdjustment-value",
+  "timestampGmt": "2026-01-15T07:30:00.0",
+  "trainingFeedback": "trainingFeedback-value",
+  "userProfilePk": 1
+}

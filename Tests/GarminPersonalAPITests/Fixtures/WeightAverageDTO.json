@@ -1,0 +1,13 @@
+{
+  "bmi": 4.5,
+  "bodyFat": 5.5,
+  "bodyWater": 6.5,
+  "boneMass": 7,
+  "from": 1.5,
+  "metabolicAge": 11.5,
+  "muscleMass": 8,
+  "physiqueRating": 9,
+  "until": 2.5,
+  "visceralFat": 10,
+  "weight": 3.5
+}

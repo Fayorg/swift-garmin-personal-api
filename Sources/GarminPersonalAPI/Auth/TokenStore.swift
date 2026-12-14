@@ -1,0 +1,85 @@
+import Foundation
+
+public struct AccessToken: Sendable, Hashable, Codable, CustomStringConvertible, CustomDebugStringConvertible {
+    public let value: String
+    public let expiresAt: Date
+
+    public init(value: String, expiresAt: Date) {
+        self.value = value
+        self.expiresAt = expiresAt
+    }
+
+    public func remainingLifetime(at date: Date = Date()) -> TimeInterval {
+        expiresAt.timeIntervalSince(date)
+    }
+
+    public var description: String {
+        "AccessToken(expiresAt: \(ISO8601DateFormatter().string(from: expiresAt)))"
+    }
+
+    public var debugDescription: String {
+        description
+    }
+}
+
+public protocol TokenStore: Sendable {
+    func load() async -> AccessToken?
+    func save(_ token: AccessToken) async
+    func clear() async
+}
+
+public actor InMemoryTokenStore: TokenStore {
+    private var token: AccessToken?
+
+    public init(token: AccessToken? = nil) {
+        self.token = token
+    }
+
+    public func load() async -> AccessToken? {
+        token
+    }
+
+    public func save(_ token: AccessToken) async {
+        self.token = token
+    }
+
+    public func clear() async {
+        token = nil
+    }
+}
+
+enum JWT {
+    static func expiry(of token: String) -> Date? {
+        let segments = token.split(separator: ".", omittingEmptySubsequences: false)
+        guard segments.count == 3, let payload = base64URLDecode(String(segments[1])),
+              let claims = try? JSONDecoder().decode(JSONValue.self, from: payload)
+        else {
+            return nil
+        }
+        guard let exp = claims["exp"].flatMap({ Double.coerce(from: $0) }) else {
+            return nil
+        }
+        return Date(timeIntervalSince1970: exp)
+    }
+
+    static func isWellFormed(_ token: String) -> Bool {
+        let segments = token.split(separator: ".", omittingEmptySubsequences: false)
+        guard segments.count == 3, segments.allSatisfy({ !$0.isEmpty }) else {
+            return false
+        }
+        guard let header = base64URLDecode(String(segments[0])), let payload = base64URLDecode(String(segments[1])) else {
+            return false
+        }
+        return (try? JSONDecoder().decode(JSONValue.self, from: header))?.objectValue != nil
+            && (try? JSONDecoder().decode(JSONValue.self, from: payload))?.objectValue != nil
+    }
+
+    static func base64URLDecode(_ text: String) -> Data? {
+        var base64 = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        let remainder = base64.count % 4
+        if remainder > 0 {
+            base64 += String(repeating: "=", count: 4 - remainder)
+        }
+        return Data(base64Encoded: base64)
+    }
+}

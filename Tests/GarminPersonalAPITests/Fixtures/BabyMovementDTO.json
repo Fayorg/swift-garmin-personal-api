@@ -1,0 +1,9 @@
+{
+  "count": 1,
+  "duration": 2,
+  "movementType": "movementType-value",
+  "startTimestamp": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  }
+}

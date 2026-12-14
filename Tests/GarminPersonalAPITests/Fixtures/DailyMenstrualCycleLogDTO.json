@@ -1,0 +1,38 @@
+{
+  "babyMovements": [
+    {
+      "count": 1,
+      "duration": 2,
+      "movementType": "movementType-value",
+      "startTimestamp": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      }
+    }
+  ],
+  "calendarDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "discharge": [
+    "discharge-value"
+  ],
+  "flow": "flow-value",
+  "hasBabyMovement": true,
+  "hasGlucoseLog": true,
+  "moods": [
+    "moods-value"
+  ],
+  "notes": "notes-value",
+  "ovulationDay": true,
+  "reportTimestamp": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "sexDrive": "sexDrive-value",
+  "sexualActivity": "sexualActivity-value",
+  "symptoms": [
+    "symptoms-value"
+  ],
+  "userProfilePk": 3
+}

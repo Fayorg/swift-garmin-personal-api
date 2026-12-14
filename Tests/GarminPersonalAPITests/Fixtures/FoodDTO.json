@@ -1,0 +1,48 @@
+{
+  "foodImages": [
+    {
+      "imageType": "0",
+      "imageUrl": "https://www.foodimagedb.com/food-images/uuid_1024x1024.png"
+    }
+  ],
+  "foodMetaData": {
+    "brandName": "Nestle",
+    "customFoodType": "FOOD",
+    "foodId": "5642356",
+    "foodImageUrl": " https://www.foodimage.com/test.png",
+    "foodName": "Toast with Eggs",
+    "foodType": "GENERIC",
+    "imageUuid": "123e4567-e89b-12d3-a456-426614174000",
+    "languageCode": "EN",
+    "regionCode": "US",
+    "source": "GARMIN"
+  },
+  "isFavorite": true,
+  "nutritionContents": [
+    {
+      "addedSugars": 50,
+      "calcium": 1.3,
+      "calories": 2000,
+      "carbs": 275,
+      "cholesterol": 63,
+      "fat": 78,
+      "fiber": 28,
+      "iron": 0.018,
+      "monounsaturatedFat": 22,
+      "numberOfUnits": 2,
+      "polyunsaturatedFat": 16,
+      "potassium": 47,
+      "protein": 50,
+      "saturatedFat": 20,
+      "servingId": "34534",
+      "servingUnit": "piece or g or cup",
+      "sodium": 2.3,
+      "sugar": 50,
+      "transFat": 2,
+      "unitHasServing": true,
+      "vitaminA": 62,
+      "vitaminC": 0.09,
+      "vitaminD": 3
+    }
+  ]
+}

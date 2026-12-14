@@ -1,0 +1,8 @@
+{
+  "displayFormat": "displayFormat-value",
+  "formatId": 1,
+  "formatKey": "formatKey-value",
+  "groupingUsed": true,
+  "maxFraction": 3,
+  "minFraction": 2
+}

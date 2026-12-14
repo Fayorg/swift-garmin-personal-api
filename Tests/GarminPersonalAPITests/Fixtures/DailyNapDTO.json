@@ -1,0 +1,14 @@
+{
+  "calendarDate": "2026-01-15",
+  "createTimestampGMT": "2026-01-15T07:30:00.0",
+  "deviceId": 2,
+  "napEndTimeOffset": 6,
+  "napEndTimestampGMT": "2026-01-15T07:30:00.0",
+  "napFeedback": "napFeedback-value",
+  "napSource": 4,
+  "napStartTimeOffset": 5,
+  "napStartTimestampGMT": "2026-01-15T07:30:00.0",
+  "napTimeSec": 3,
+  "updateTimestampGMT": "2026-01-15T07:30:00.0",
+  "userProfilePK": 1
+}

@@ -1,0 +1,13 @@
+{
+  "activityId": 3,
+  "activityName": "activityName-value",
+  "activityType": "activityType-value",
+  "bodyBatteryImpact": 1,
+  "deviceId": 2,
+  "durationInMillis": 3600000,
+  "eventStartTimeGmt": "2026-01-15T07:30:00.0",
+  "eventStartTimeLocal": "2026-01-15T07:30:00.0",
+  "eventType": "eventType-value",
+  "feedbackType": "feedbackType-value",
+  "shortFeedback": "shortFeedback-value"
+}

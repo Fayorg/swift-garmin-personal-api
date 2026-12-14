@@ -1,0 +1,22 @@
+{
+  "floorsAscended": {
+    "distanceInMeters": 3810,
+    "goal": 10000,
+    "value": 5000
+  },
+  "floorsDescended": {
+    "distanceInMeters": 3810,
+    "goal": 10000,
+    "value": 5000
+  },
+  "pushes": {
+    "distanceInMeters": 3810,
+    "goal": 10000,
+    "value": 5000
+  },
+  "steps": {
+    "distanceInMeters": 3810,
+    "goal": 10000,
+    "value": 5000
+  }
+}

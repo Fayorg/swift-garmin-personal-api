@@ -1,0 +1,13 @@
+{
+  "improvementValue": 3.5,
+  "lastMeasurementDate": "lastMeasurementDate-value",
+  "numOfWeeksForIm": 6,
+  "potentialAge": 4.5,
+  "priority": 5.5,
+  "stale": true,
+  "staleInputs": [
+    "staleInputs-value"
+  ],
+  "targetValue": 2.5,
+  "value": 1.5
+}

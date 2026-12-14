@@ -1,0 +1,80 @@
+{
+  "activityImages": [
+    {
+      "expirationTimestamp": 4,
+      "mediumUrl": "mediumUrl-value",
+      "smallUrl": "smallUrl-value",
+      "url": "url-value"
+    }
+  ],
+  "autoCalcCalories": true,
+  "calendarEventInfo": {
+    "completionTargetUnitType": "distance",
+    "completionTargetValue": 10.5,
+    "customGoalUnitType": "distance",
+    "customGoalValue": 11.5
+  },
+  "childActivityTypes": [
+    "childActivityTypes-value"
+  ],
+  "childIds": [
+    3
+  ],
+  "eBikeAssistModeInfoDTOList": [
+    {
+      "ebikeAssistMode": 9,
+      "ebikeAssistModeName": "Eco"
+    }
+  ],
+  "eBikeBatteryRemaining": 8,
+  "eBikeBatteryUsage": 7,
+  "eBikeMaxAssistModes": 6,
+  "elevationCorrected": true,
+  "favorite": true,
+  "fileFormat": {
+    "formatId": 7,
+    "formatKey": "fit"
+  },
+  "gcj02": true,
+  "hasMultiDayActivities": true,
+  "hasRunPowerWindData": true,
+  "isOriginal": true,
+  "isWheelchair": true,
+  "lapCount": 5,
+  "lastUpdateDate": "2022-08-10T09:47:59.031",
+  "manualActivity": true,
+  "manufacturer": "manufacturer-value",
+  "personalRecord": true,
+  "runPowerWindDataEnabled": true,
+  "sensors": [
+    {
+      "antplusDeviceType": "HEART_RATE",
+      "batteryLevel": 85,
+      "batteryStatus": "GOOD",
+      "bleDeviceType": "BIKE_TRAINER",
+      "bodyLocation": "WAIST_MID_BACK",
+      "fitProductNumber": 2900,
+      "localDeviceType": "WHR",
+      "manufacturer": "GARMIN",
+      "productName": "HRM-Pro",
+      "serialNumber": 30218472,
+      "sku": "006-B2900-00",
+      "softwareVersion": 1.18,
+      "sourceType": "ANTPLUS"
+    }
+  ],
+  "specializedWorkoutCategories": [
+    "specializedWorkoutCategories-value"
+  ],
+  "trimmed": true,
+  "uploadedDate": "2022-08-10T09:47:59.031",
+  "userInfoDto": {
+    "displayname": "displayname-value",
+    "fullname": "fullname-value",
+    "profileImageUrlLarge": "profileImageUrlLarge-value",
+    "profileImageUrlMedium": "profileImageUrlMedium-value",
+    "profileImageUrlSmall": "profileImageUrlSmall-value",
+    "userProfilePk": 2
+  },
+  "videoUrl": "videoUrl-value"
+}

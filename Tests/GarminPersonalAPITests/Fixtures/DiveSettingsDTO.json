@@ -1,0 +1,14 @@
+{
+  "ccrHighSetpoint": 1.3,
+  "ccrHighSetpointDepth": 20,
+  "ccrHighSetpointSwitchMode": 1,
+  "ccrLowSetpoint": 0.7,
+  "ccrLowSetpointDepth": 6,
+  "ccrLowSetpointSwitchMode": 1,
+  "gfHigh": 70,
+  "gfLow": 30,
+  "model": 0,
+  "name": "Default",
+  "waterDensity": 1025,
+  "waterType": 1
+}

@@ -1,0 +1,12 @@
+{
+  "brandName": "Nestle",
+  "customFoodType": "FOOD",
+  "foodId": "5642356",
+  "foodImageUrl": " https://www.foodimage.com/test.png",
+  "foodName": "Toast with Eggs",
+  "foodType": "GENERIC",
+  "imageUuid": "123e4567-e89b-12d3-a456-426614174000",
+  "languageCode": "EN",
+  "regionCode": "US",
+  "source": "GARMIN"
+}

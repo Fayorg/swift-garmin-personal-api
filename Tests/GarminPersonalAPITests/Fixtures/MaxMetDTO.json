@@ -1,0 +1,17 @@
+{
+  "cycling": {
+    "calendarDate": "calendarDate-value",
+    "vo2MaxPreciseValue": 3.5,
+    "vo2MaxValue": 4.5
+  },
+  "generic": {
+    "calendarDate": "calendarDate-value",
+    "vo2MaxPreciseValue": 1.5,
+    "vo2MaxValue": 2.5
+  },
+  "rowing": {
+    "calendarDate": "calendarDate-value",
+    "vo2MaxPreciseValue": 5.5,
+    "vo2MaxValue": 6.5
+  }
+}

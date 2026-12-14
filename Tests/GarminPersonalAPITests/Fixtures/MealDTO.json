@@ -1,0 +1,30 @@
+{
+  "defaultMealName": "BREAKFAST",
+  "displayOrder": 2,
+  "endTime": {
+    "hour": 1,
+    "minute": 2,
+    "nano": 3,
+    "second": 4
+  },
+  "goals": {
+    "adjustedCalories": 5,
+    "adjustedCarbs": 6.5,
+    "adjustedFat": 7.5,
+    "adjustedProtein": 8.5,
+    "calories": 9,
+    "carbs": 10.5,
+    "fat": 11.5,
+    "protein": 12.5
+  },
+  "mealId": 12345,
+  "mealIndex": 2,
+  "mealName": "Lunch",
+  "startTime": {
+    "hour": 13,
+    "minute": 14,
+    "nano": 15,
+    "second": 16
+  },
+  "translated": true
+}

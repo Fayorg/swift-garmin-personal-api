@@ -1,0 +1,15 @@
+{
+  "antplusDeviceType": "HEART_RATE",
+  "batteryLevel": 85,
+  "batteryStatus": "GOOD",
+  "bleDeviceType": "BIKE_TRAINER",
+  "bodyLocation": "WAIST_MID_BACK",
+  "fitProductNumber": 2900,
+  "localDeviceType": "WHR",
+  "manufacturer": "GARMIN",
+  "productName": "HRM-Pro",
+  "serialNumber": 30218472,
+  "sku": "006-B2900-00",
+  "softwareVersion": 1.18,
+  "sourceType": "ANTPLUS"
+}

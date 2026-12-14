@@ -1,0 +1,23 @@
+{
+  "current": "current-value",
+  "summarizedDiveGases": [
+    {
+      "gasIndex": 7,
+      "gasMode": 8,
+      "heliumContent": 5,
+      "oxygenContent": 6
+    }
+  ],
+  "surfaceCondition": "surfaceCondition-value",
+  "totalSurfaceTime": 9,
+  "visibility": 2.5,
+  "visibilityUnit": {
+    "unitKey": "kilogram"
+  },
+  "waterDensity": 4.5,
+  "waterType": 3,
+  "weight": 1.5,
+  "weightUnit": {
+    "unitKey": "kilogram"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "gasIndex": 0,
+  "gasMode": 0,
+  "heliumContent": 0,
+  "oxygenContent": 21,
+  "sacRate": 15,
+  "status": 1,
+  "tankEndingPressure": 50,
+  "tankEndingPressureUnit": {
+    "unitKey": "bar"
+  },
+  "tankSize": 12,
+  "tankSizeUnit": {
+    "unitKey": "liter"
+  },
+  "tankStartingPressure": 200,
+  "tankStartingPressureUnit": {
+    "unitKey": "bar"
+  },
+  "tankType": "Steel",
+  "volume": 12,
+  "volumeUnit": {
+    "unitKey": "liter"
+  }
+}

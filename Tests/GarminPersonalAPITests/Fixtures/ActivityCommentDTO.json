@@ -1,0 +1,37 @@
+{
+  "activityCommentLikeAuthors": [
+    {
+      "displayname": "displayname-value",
+      "fullname": "fullname-value",
+      "profileImageUrlLarge": "profileImageUrlLarge-value",
+      "profileImageUrlMedium": "profileImageUrlMedium-value",
+      "profileImageUrlSmall": "profileImageUrlSmall-value",
+      "userProfilePk": 8
+    }
+  ],
+  "activityCommentLikeCount": 6,
+  "activityCommentLikeDisplayNames": [
+    "activityCommentLikeDisplayNames-value"
+  ],
+  "activityCommentLikeFullNames": [
+    "activityCommentLikeFullNames-value"
+  ],
+  "activityCommentLikedByUser": true,
+  "activityCommentPk": 2,
+  "activityId": 5,
+  "authorDisplayName": "authorDisplayName-value",
+  "authorFullName": "authorFullName-value",
+  "authorImageUrl": "authorImageUrl-value",
+  "authorPro": true,
+  "authorSocProfilePk": 3,
+  "authorUserProfilePk": 4,
+  "body": "body-value",
+  "conversationCommentPk": 1,
+  "conversationCommentUuid": "conversationCommentUuid-value",
+  "conversationUuid": "conversationUuid-value",
+  "createDate": "2026-01-15T07:30:00.0",
+  "groupPk": 7,
+  "lastUpdatedDate": "2026-01-15T07:30:00.0",
+  "requestorCanDelete": true,
+  "requestorCanEdit": true
+}
