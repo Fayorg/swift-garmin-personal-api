@@ -3,22 +3,22 @@ import Testing
 @testable import GarminFIT
 
 @Suite struct DecoderTests {
-    typealias Field = FITTestEncoder.Field
+    typealias Field = FITWriter.Field
 
     @Test func decodesHeaderAndScalarsInBothByteOrders() throws {
         for bigEndian in [false, true] {
-            var encoder = FITTestEncoder()
+            var encoder = FITWriter()
             encoder.define(local: 0, global: 20, fields: [
                 Field(253, .uint32), Field(0, .sint32), Field(3, .uint8), Field(5, .uint32), Field(13, .sint8),
                 Field(2, .uint16), Field(30, .sint16), Field(40, .float32), Field(41, .float64), Field(42, .sint64), Field(43, .uint64),
             ], bigEndian: bigEndian)
-            encoder.data(local: 0, [
+            encoder.write(local: 0, [
                 .int(1_000_000_000), .int(-1_234_567), .int(150), .int(42_000), .int(-5),
                 .int(2_600), .int(-300), .double(1.5), .double(-2.25), .int(-9_000_000_000), .int(9_000_000_000),
             ])
-            let file = try FITRawFile(data: encoder.file())
+            let file = try FITRawFile(data: encoder.data())
             #expect(file.headers.first?.protocolVersionString == "2.0")
-            #expect(file.headers.first?.profileVersionString == "21.163")
+            #expect(file.headers.first?.profileVersionString == "21.171")
             #expect(file.issues.isEmpty)
             let message = try #require(file.messages.first)
             #expect(message.globalNumber == 20)
@@ -37,20 +37,20 @@ import Testing
     }
 
     @Test func dropsInvalidValues() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 20, fields: [
             Field(3, .uint8), Field(6, .uint16), Field(0, .sint32), Field(7, .uint32z), Field(8, .enumeration), Field(9, .string, count: 8), Field(10, .byte, count: 3), Field(11, .float32),
         ])
-        encoder.data(local: 0, [.invalid, .invalid, .invalid, .invalid, .invalid, .invalid, .invalid, .invalid])
-        let message = try #require(try FITRawFile(data: encoder.file()).messages.first)
+        encoder.write(local: 0, [.invalid, .invalid, .invalid, .invalid, .invalid, .invalid, .invalid, .invalid])
+        let message = try #require(try FITRawFile(data: encoder.data()).messages.first)
         #expect(message.fields.isEmpty)
     }
 
     @Test func decodesArraysStringsAndBytes() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 225, fields: [Field(7, .uint16, count: 3), Field(8, .uint16, count: 2), Field(1, .string, count: 16), Field(2, .byte, count: 3)])
-        encoder.data(local: 0, [.ints([4, nil, 9]), .ints([12]), .string("Bench press"), .bytes([1, 2, 3])])
-        let message = try #require(try FITRawFile(data: encoder.file()).messages.first)
+        encoder.write(local: 0, [.ints([4, nil, 9]), .ints([12]), .string("Bench press"), .bytes([1, 2, 3])])
+        let message = try #require(try FITRawFile(data: encoder.data()).messages.first)
         #expect(message.field(7)?.value == .array([.int(4), nil, .int(9)]))
         #expect(message.field(8)?.value == .array([.int(12)]))
         #expect(message.field(1)?.value == .string("Bench press"))
@@ -58,25 +58,25 @@ import Testing
     }
 
     @Test func expandsCompressedTimestampsWithRollover() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 20, fields: [Field(253, .uint32), Field(3, .uint8)])
         encoder.define(local: 1, global: 20, fields: [Field(3, .uint8)])
-        encoder.data(local: 0, [.int(1_000), .int(100)])
-        encoder.compressed(local: 1, timeOffset: 10, [.int(101)])
-        encoder.compressed(local: 1, timeOffset: 30, [.int(102)])
-        encoder.compressed(local: 1, timeOffset: 2, [.int(103)])
-        let messages = try FITRawFile(data: encoder.file()).messages
+        encoder.write(local: 0, [.int(1_000), .int(100)])
+        encoder.writeCompressed(local: 1, timeOffset: 10, [.int(101)])
+        encoder.writeCompressed(local: 1, timeOffset: 30, [.int(102)])
+        encoder.writeCompressed(local: 1, timeOffset: 2, [.int(103)])
+        let messages = try FITRawFile(data: encoder.data()).messages
         #expect(messages.map { $0.field(253)?.value.intValue } == [1_000, 1_002, 1_022, 1_026])
         #expect(messages.map { $0.field(3)?.value.intValue } == [100, 101, 102, 103])
     }
 
     @Test func decodesDeveloperFieldsWithTheirDescription() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 206, fields: [Field(0, .uint8), Field(1, .uint8), Field(2, .uint8), Field(3, .string, count: 12), Field(8, .string, count: 8), Field(6, .uint8)])
-        encoder.data(local: 0, [.int(0), .int(4), .int(Int64(FITBaseType.uint16.rawValue)), .string("Power"), .string("watts"), .int(1)])
-        encoder.define(local: 1, global: 20, fields: [Field(253, .uint32)], developer: [FITTestEncoder.DeveloperField(4, .uint16)])
-        encoder.data(local: 1, [.int(5_000)], developer: [.int(312)])
-        let file = try FITRawFile(data: encoder.file())
+        encoder.write(local: 0, [.int(0), .int(4), .int(Int64(FITBaseType.uint16.rawValue)), .string("Power"), .string("watts"), .int(1)])
+        encoder.define(local: 1, global: 20, fields: [Field(253, .uint32)], developer: [FITWriter.DeveloperField(4, .uint16)])
+        encoder.write(local: 1, [.int(5_000)], developer: [.int(312)])
+        let file = try FITRawFile(data: encoder.data())
         let description = try #require(file.developerFields[FITDeveloperFieldDescription.Key(developerDataIndex: 0, number: 4)])
         #expect(description.name == "Power")
         #expect(description.units == "watts")
@@ -85,23 +85,23 @@ import Testing
     }
 
     @Test func decodesChainedFiles() throws {
-        var first = FITTestEncoder()
+        var first = FITWriter()
         first.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        first.data(local: 0, [.int(4)])
-        var second = FITTestEncoder()
+        first.write(local: 0, [.int(4)])
+        var second = FITWriter()
         second.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        second.data(local: 0, [.int(9)])
-        let file = try FITRawFile(data: first.file() + second.file(headerSize: 12))
+        second.write(local: 0, [.int(9)])
+        let file = try FITRawFile(data: first.data() + second.data(headerSize: 12))
         #expect(file.headers.count == 2)
         #expect(file.messages.map { $0.field(0)?.value } == [.int(4), .int(9)])
         #expect(file.issues.isEmpty)
     }
 
     @Test func reportsChecksumMismatchButKeepsMessages() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        encoder.data(local: 0, [.int(4)])
-        var bytes = [UInt8](encoder.file(corruptFileCRC: true))
+        encoder.write(local: 0, [.int(4)])
+        var bytes = [UInt8](encoder.data(headerSize: 14, corruptFileCRC: true))
         bytes[12] ^= 0xFF
         let file = try FITRawFile(data: Data(bytes))
         #expect(file.messages.count == 1)
@@ -110,31 +110,31 @@ import Testing
     }
 
     @Test func acceptsHeadersWithoutChecksum() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        encoder.data(local: 0, [.int(4)])
-        let file = try FITRawFile(data: encoder.file(headerCRC: false))
+        encoder.write(local: 0, [.int(4)])
+        let file = try FITRawFile(data: encoder.data(headerSize: 14, headerCRC: false))
         #expect(file.issues.isEmpty)
     }
 
     @Test func keepsWhatWasDecodedFromATruncatedFile() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 20, fields: [Field(253, .uint32), Field(3, .uint8)])
         for second in 0..<10 {
-            encoder.data(local: 0, [.int(Int64(1_000 + second)), .int(120)])
+            encoder.write(local: 0, [.int(Int64(1_000 + second)), .int(120)])
         }
-        let data = encoder.file()
+        let data = encoder.data()
         let file = try FITRawFile(data: data.prefix(data.count - 8))
         #expect(file.messages.count == 9)
         #expect(file.issues.contains { if case .truncated = $0 { return true } else { return false } })
     }
 
     @Test func stopsAtDataForAnUndefinedLocalMessage() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        encoder.data(local: 0, [.int(4)])
+        encoder.write(local: 0, [.int(4)])
         encoder.raw([0x05, 0x01])
-        let file = try FITRawFile(data: encoder.file())
+        let file = try FITRawFile(data: encoder.data())
         #expect(file.messages.count == 1)
         #expect(file.issues.contains(.undefinedLocalMessage(localType: 5, offset: 14 + 9 + 2)))
     }
@@ -149,10 +149,10 @@ import Testing
     }
 
     @Test func reportsTrailingGarbage() throws {
-        var encoder = FITTestEncoder()
+        var encoder = FITWriter()
         encoder.define(local: 0, global: 0, fields: [Field(0, .enumeration)])
-        encoder.data(local: 0, [.int(4)])
-        let file = try FITRawFile(data: encoder.file() + Data([1, 2, 3]))
+        encoder.write(local: 0, [.int(4)])
+        let file = try FITRawFile(data: encoder.data() + Data([1, 2, 3]))
         #expect(file.issues == [.trailingBytes(count: 3)])
     }
 

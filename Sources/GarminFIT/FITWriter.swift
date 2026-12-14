@@ -1,8 +1,7 @@
 import Foundation
-@testable import GarminFIT
 
-struct FITTestEncoder {
-    enum Value {
+public struct FITWriter {
+    public enum Value: Sendable {
         case int(Int64)
         case double(Double)
         case string(String)
@@ -11,29 +10,29 @@ struct FITTestEncoder {
         case invalid
     }
 
-    struct Field {
-        let number: UInt8
-        let baseType: FITBaseType
-        let count: Int
+    public struct Field: Sendable {
+        public let number: UInt8
+        public let baseType: FITBaseType
+        public let count: Int
 
-        init(_ number: UInt8, _ baseType: FITBaseType, count: Int = 1) {
+        public init(_ number: UInt8, _ baseType: FITBaseType, count: Int = 1) {
             self.number = number
             self.baseType = baseType
             self.count = count
         }
 
-        var size: Int {
+        public var size: Int {
             baseType.size * count
         }
     }
 
-    struct DeveloperField {
-        let number: UInt8
-        let baseType: FITBaseType
-        let developerDataIndex: UInt8
-        let count: Int
+    public struct DeveloperField: Sendable {
+        public let number: UInt8
+        public let baseType: FITBaseType
+        public let developerDataIndex: UInt8
+        public let count: Int
 
-        init(_ number: UInt8, _ baseType: FITBaseType, index: UInt8 = 0, count: Int = 1) {
+        public init(_ number: UInt8, _ baseType: FITBaseType, index: UInt8 = 0, count: Int = 1) {
             self.number = number
             self.baseType = baseType
             self.developerDataIndex = index
@@ -50,7 +49,9 @@ struct FITTestEncoder {
     private(set) var records: [UInt8] = []
     private var definitions: [UInt8: Definition] = [:]
 
-    mutating func define(local: UInt8, global: UInt16, fields: [Field], developer: [DeveloperField] = [], bigEndian: Bool = false) {
+    public init() {}
+
+    public mutating func define(local: UInt8, global: UInt16, fields: [Field], developer: [DeveloperField] = [], bigEndian: Bool = false) {
         records.append(0x40 | (developer.isEmpty ? 0 : 0x20) | (local & 0x0F))
         records.append(0)
         records.append(bigEndian ? 1 : 0)
@@ -68,12 +69,12 @@ struct FITTestEncoder {
         definitions[local] = Definition(fields: fields, developerFields: developer, bigEndian: bigEndian)
     }
 
-    mutating func data(local: UInt8, _ values: [Value], developer: [Value] = []) {
+    public mutating func write(local: UInt8, _ values: [Value], developer: [Value] = []) {
         records.append(local & 0x0F)
         appendValues(local: local, values, developer: developer)
     }
 
-    mutating func compressed(local: UInt8, timeOffset: UInt8, _ values: [Value]) {
+    public mutating func writeCompressed(local: UInt8, timeOffset: UInt8, _ values: [Value]) {
         records.append(0x80 | ((local & 0x03) << 5) | (timeOffset & 0x1F))
         appendValues(local: local, values, developer: [])
     }
@@ -83,16 +84,22 @@ struct FITTestEncoder {
     }
 
     private mutating func appendValues(local: UInt8, _ values: [Value], developer: [Value]) {
-        let definition = definitions[local]!
-        for (field, value) in zip(definition.fields, values) {
+        guard let definition = definitions[local] else {
+            preconditionFailure("Local message \(local) is not defined")
+        }
+        for (field, value) in Swift.zip(definition.fields, values) {
             records += Self.encode(value, baseType: field.baseType, count: field.count, bigEndian: definition.bigEndian)
         }
-        for (field, value) in zip(definition.developerFields, developer) {
+        for (field, value) in Swift.zip(definition.developerFields, developer) {
             records += Self.encode(value, baseType: field.baseType, count: field.count, bigEndian: definition.bigEndian)
         }
     }
 
-    func file(headerSize: Int = 14, protocolVersion: UInt8 = 0x20, profileVersion: UInt16 = 21_163, headerCRC: Bool = true, corruptFileCRC: Bool = false) -> Data {
+    public func data(protocolVersion: UInt8 = 0x20, profileVersion: UInt16 = 21_171) -> Data {
+        data(headerSize: 14, protocolVersion: protocolVersion, profileVersion: profileVersion, headerCRC: true, corruptFileCRC: false)
+    }
+
+    func data(headerSize: Int, protocolVersion: UInt8 = 0x20, profileVersion: UInt16 = 21_171, headerCRC: Bool = true, corruptFileCRC: Bool = false) -> Data {
         var bytes: [UInt8] = [UInt8(headerSize), protocolVersion]
         bytes += Self.encode(UInt64(profileVersion), size: 2, bigEndian: false)
         bytes += Self.encode(UInt64(records.count), size: 4, bigEndian: false)
@@ -142,7 +149,7 @@ struct FITTestEncoder {
         return bigEndian ? little.reversed() : little
     }
 
-    static func storedZip(name: String, contents: Data) -> Data {
+    public static func zip(name: String, contents: Data) -> Data {
         let data = [UInt8](contents)
         let crc = FITChecksum.crc32(data)
         let nameBytes = Array(name.utf8)

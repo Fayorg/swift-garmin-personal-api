@@ -4,17 +4,17 @@ import Testing
 
 @Suite struct ZipTests {
     static func sampleFIT() -> Data {
-        var encoder = FITTestEncoder()
-        encoder.define(local: 0, global: 20, fields: [FITTestEncoder.Field(253, .uint32), FITTestEncoder.Field(3, .uint8)])
+        var encoder = FITWriter()
+        encoder.define(local: 0, global: 20, fields: [FITWriter.Field(253, .uint32), FITWriter.Field(3, .uint8)])
         for second in 0..<500 {
-            encoder.data(local: 0, [.int(Int64(1_000 + second)), .int(Int64(100 + second % 50))])
+            encoder.write(local: 0, [.int(Int64(1_000 + second)), .int(Int64(100 + second % 50))])
         }
-        return encoder.file()
+        return encoder.data()
     }
 
     @Test func readsAStoredEntry() throws {
         let fit = Self.sampleFIT()
-        let zip = FITTestEncoder.storedZip(name: "1_ACTIVITY.fit", contents: fit)
+        let zip = FITWriter.zip(name: "1_ACTIVITY.fit", contents: fit)
         #expect(FITZip.isZip(zip))
         #expect(try FITZip.fitEntry(in: zip) == fit)
     }
@@ -39,7 +39,7 @@ import Testing
     }
 
     @Test func rejectsACorruptEntry() throws {
-        var zip = [UInt8](FITTestEncoder.storedZip(name: "1_ACTIVITY.fit", contents: Self.sampleFIT()))
+        var zip = [UInt8](FITWriter.zip(name: "1_ACTIVITY.fit", contents: Self.sampleFIT()))
         zip[60] ^= 0xFF
         #expect(throws: FITError.zip("the entry checksum does not match")) {
             try FITZip.fitEntry(in: Data(zip))
