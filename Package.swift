@@ -9,10 +9,12 @@ let package = Package(
     ],
     products: [
         .library(name: "GarminPersonalAPI", targets: ["GarminPersonalAPI"]),
+        .library(name: "GarminFIT", targets: ["GarminFIT"]),
         .executable(name: "garmin-personal", targets: ["garmin-personal"]),
     ],
     targets: [
         .target(name: "GarminPersonalAPI"),
+        .target(name: "GarminFIT"),
         .executableTarget(
             name: "garmin-personal",
             dependencies: ["GarminPersonalAPI"]
@@ -21,6 +23,10 @@ let package = Package(
             name: "GarminPersonalAPITests",
             dependencies: ["GarminPersonalAPI"],
             resources: [.copy("Fixtures")]
+        ),
+        .testTarget(
+            name: "GarminFITTests",
+            dependencies: ["GarminFIT"]
         ),
     ]
 )

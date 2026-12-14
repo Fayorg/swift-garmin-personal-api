@@ -19,3 +19,5 @@ connect-personal-api-key
 *.sqlite-shm
 *.fit
 *.FIT
+
+/fit-sdk
