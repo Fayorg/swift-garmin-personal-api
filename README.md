@@ -9,6 +9,7 @@ This project is not affiliated with, endorsed by, or supported by Garmin. "Garmi
 - Raw access to every response for archiving
 - API-key-to-token exchange with caching, single-flight refresh and a pluggable token store
 - Client-side throttling, retries with backoff for 429 and 5xx, and `Retry-After` support
+- `GarminFIT`, a decoder for the original FIT files behind each activity
 - No third-party dependencies, Swift 6 strict concurrency
 
 ## Requirements
@@ -20,14 +21,17 @@ This project is not affiliated with, endorsed by, or supported by Garmin. "Garmi
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Fayorg/swift-garmin-personal-api.git", from: "0.1.0"),
+    .package(url: "https://github.com/Fayorg/swift-garmin-personal-api.git", from: "0.2.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
         .product(name: "GarminPersonalAPI", package: "swift-garmin-personal-api"),
+        .product(name: "GarminFIT", package: "swift-garmin-personal-api"),
     ]),
 ]
 ```
+
+`GarminFIT` does not depend on `GarminPersonalAPI`; add only the products you use.
 
 ## Getting an API key
 
@@ -122,6 +126,35 @@ The models in `Sources/GarminPersonalAPI/Models/Generated` and the test fixtures
 
 Every model property is optional. Decoding is lenient: integral doubles decode as `Int`, numeric strings as numbers, numbers as `String`, values of the wrong type become `nil`, and invalid array elements are dropped.
 
+## FIT files
+
+The activity file endpoint returns a ZIP holding the original FIT file the device recorded. It has everything the JSON summary leaves out: every lap, set and length, events, devices and sensors, and second-by-second records. `GarminFIT` decodes it.
+
+```swift
+import GarminFIT
+import GarminPersonalAPI
+
+let file = try FITFile(zip: try await client.downloadActivityFile(id: activityID))
+for lap in file.messages("lap") {
+    print(lap["start_time"]?.dateValue, lap["total_distance"]?.doubleValue, lap["avg_heart_rate"]?.intValue)
+}
+let heartRates = file.messages("record").compactMap { $0["heart_rate"]?.intValue }
+```
+
+`FITFile(data:)` reads a bare `.fit` file. `FITFile(zip:)` accepts either.
+
+The decoder handles both byte orders, compressed timestamps, developer fields (named from their field descriptions) and chained files. It applies Garmin's profile: scale and offset, units, enum names, subfields chosen by another field's value, components packed into one field, accumulated counters, timestamps as `Date` and positions in degrees. Invalid values are left out. Messages and fields missing from the profile keep their numbers (`field_7`). A wrong checksum or a truncated file is listed in `FITFile.issues` instead of failing, so a damaged file still returns what it can. `FITRawFile` gives the undecoded messages, and `FITWriter` builds small FIT files for tests.
+
+### Garmin's profile
+
+What each message and field means comes from `Profile.xlsx`, a spreadsheet in Garmin's FIT SDK. It lists every message, field, type, scale, unit and component. The spreadsheet is distributed by Garmin under its FIT Protocol License and is not included in this repository. `Sources/GarminFIT/Profile/Generated` is generated from it by `Scripts/generate_fit_profile.py`, currently from profile version 21.223. To regenerate, for example for a newer profile:
+
+1. Get `Profile.xlsx` from [garmin/fit-sdk-tools](https://github.com/garmin/fit-sdk-tools) (stored with Git LFS, so use "Download raw file" or `git lfs`) or from the [FIT SDK](https://developer.garmin.com/fit/download/), and review Garmin's license.
+2. Copy it to `fit-sdk/Profile.xlsx`. The `fit-sdk` folder is ignored by git.
+3. `python3 -I Scripts/generate_fit_profile.py --version 21.223`, with the profile's version.
+
+The script uses only the Python standard library. Types that hold bit flags, masks or ranges (`message_index`, `left_right_balance` and the like) decode as numbers rather than names.
+
 ## Observed behavior
 
 The Personal API does not document rate limits, the maximum date range per request or how far back history goes. These notes come from `garmin-personal probe` runs against `personal.connectapi.garmin.com` in December 2026 and may change.
@@ -156,4 +189,4 @@ The Personal API does not document rate limits, the maximum date range per reque
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The tables in `Sources/GarminFIT/Profile/Generated` are derived from Garmin's FIT SDK profile. FIT is a protocol of Garmin International, Inc.
