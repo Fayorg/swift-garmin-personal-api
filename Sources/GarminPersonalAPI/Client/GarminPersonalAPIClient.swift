@@ -40,7 +40,7 @@ public final class GarminPersonalAPIClient: Sendable {
         }
     }
 
-    public static let version = "0.1.0"
+    public static let version = "0.2.0"
 
     public let configuration: Configuration
     let executor: RequestExecutor
